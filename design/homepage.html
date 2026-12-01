@@ -90,19 +90,17 @@
   }
   .main-nav a:hover { border-bottom-color: var(--gold); }
 
-  /* Short counter intro: name, two actions, a modest bowl. */
+  /* Centered counter intro: name and the two actions. */
   .intro {
-    width: min(1080px, calc(100% - 48px));
+    width: min(720px, calc(100% - 48px));
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    align-items: center;
-    gap: 28px;
-    padding: 28px 0 18px;
+    padding: 32px 0 22px;
+    text-align: center;
   }
   .intro-place {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     margin: 0 0 8px;
     font-family: var(--mono);
@@ -136,16 +134,9 @@
   .intro-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     margin-top: 18px;
-  }
-  .intro-photo {
-    justify-self: end;
-  }
-  .intro-photo img {
-    width: 180px;
-    height: 148px;
-    object-fit: contain;
   }
   .btn-order,
   .btn-build {
@@ -370,15 +361,12 @@
     .main-nav { gap: 1rem; }
     .bands { width: min(1080px, calc(100% - 36px)); }
     .intro {
-      width: min(1080px, calc(100% - 36px));
-      grid-template-columns: minmax(0, 1fr) 112px;
-      gap: 12px;
-      padding: 18px 0 8px;
+      width: min(720px, calc(100% - 36px));
+      padding: 22px 0 12px;
     }
     .intro-place { font-size: 0.64rem; letter-spacing: 0.05em; }
     .intro-place::before { width: 12px; }
     .intro h1 { font-size: 1.85rem; }
-    .intro-photo img { width: 112px; height: 96px; }
     .intro-actions { margin-top: 14px; }
     .band {
       grid-template-columns: 112px minmax(0, 1fr);
@@ -432,17 +420,12 @@
 
 <main>
   <section class="intro">
-    <div>
-      <p class="intro-place">Jenkintown &amp; Yardley, PA</p>
-      <h1>Simply Fruits</h1>
-      <p class="intro-tag">Love what you eat.</p>
-      <div class="intro-actions">
-        <a class="btn-order" href="../locations.html">Order</a>
-        <a class="btn-build" href="../build-your-bowl.html">Build a Bowl</a>
-      </div>
-    </div>
-    <div class="intro-photo">
-      <img src="../images/pitaya-bowl.png" alt="Pitaya smoothie bowl topped with granola, banana, berries, and a drizzle">
+    <p class="intro-place">Jenkintown &amp; Yardley, PA</p>
+    <h1>Simply Fruits</h1>
+    <p class="intro-tag">Love what you eat.</p>
+    <div class="intro-actions">
+      <a class="btn-order" href="../locations.html">Order</a>
+      <a class="btn-build" href="../build-your-bowl.html">Build a Bowl</a>
     </div>
   </section>
 
