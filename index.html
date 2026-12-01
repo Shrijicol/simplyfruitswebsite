@@ -5,95 +5,442 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simply Fruits</title>
 <meta name="description" content="Açaí bowls, smoothies, and toasties at Simply Fruits in Jenkintown and Yardley, PA.">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="homepage.css">
-</head>
-<body class="page-home">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --green-950: #0f1f17;
+    --green-900: #1f3a2e;
+    --green-700: #2f5443;
+    --cream: #f6f7f1;
+    --cream-dim: #ece9df;
+    --orange: #f2a93b;
+    --orange-dark: #d68f24;
+    --gold: #fcaf3d;
+    --pink: #c1447e;
+    --ink: #14241b;
+    --line: rgba(31, 58, 46, 0.16);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
 
-<header class="site-header" id="siteHeader">
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible {
+    outline: 2px solid var(--orange-dark);
+    outline-offset: 3px;
+  }
+  .wrap {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green-900);
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .brand span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .main-nav a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-900);
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .main-nav a:hover { border-bottom-color: var(--gold); }
+
+  /* Centered counter intro: name and the two actions. */
+  .intro {
+    width: min(720px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 32px 0 22px;
+    text-align: center;
+  }
+  .intro h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--green-950);
+  }
+  .intro-tag {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green-700);
+  }
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .btn-order,
+  .btn-build {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-order {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-order:hover { background: var(--orange); }
+  .btn-build {
+    color: var(--green-900);
+    box-shadow: inset 0 0 0 1px var(--green-900);
+  }
+  .btn-build:hover { background: var(--green-900); color: var(--cream); }
+
+  /* Three short menu bands */
+  .bands {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .band {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    min-height: 148px;
+    padding-right: 8px;
+    border-top: 1px solid var(--line);
+    background: var(--cream);
+  }
+  .band-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    padding: 12px 16px;
+  }
+  .band-photo img {
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+  }
+  .band h2 {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+    letter-spacing: -0.02em;
+    color: var(--green-950);
+  }
+  .band p {
+    margin: 0;
+    color: var(--green-700);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .band-link {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink);
+    white-space: nowrap;
+    padding-right: 4px;
+  }
+  .band-link:hover { color: var(--orange-dark); }
+
+  /* Both counters */
+  .shops-section {
+    background: var(--green-950);
+    color: var(--cream);
+    padding: 64px 0 72px;
+  }
+  .shops-line {
+    margin: 0 0 36px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+  .shops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .shop + .shop {
+    padding-left: 48px;
+    border-left: 1px solid rgba(246, 247, 241, 0.16);
+  }
+  .shop h2 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+  }
+  .addr {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: rgba(246, 247, 241, 0.72);
+  }
+  .hours { margin: 18px 0 22px; }
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(246, 247, 241, 0.22);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  .hours div span:first-child {
+    color: rgba(246, 247, 241, 0.55);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .map-link {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+  }
+  .map-link:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+  .site-footer {
+    background: #fff;
+    color: var(--green-700);
+    padding: 28px 0 22px;
+  }
+  .site-footer .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .foot-name {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+  .foot-links {
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .foot-links a:hover { color: var(--pink); }
+  .foot-bottom {
+    margin: 18px 0 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--green-700);
+  }
+
+  @media (max-width: 800px) {
+    .wrap { width: min(1080px, calc(100% - 36px)); }
+    .brand span { display: none; }
+    .main-nav { gap: 1rem; }
+    .bands { width: min(1080px, calc(100% - 36px)); }
+    .intro {
+      width: min(720px, calc(100% - 36px));
+      padding: 22px 0 12px;
+    }
+    .intro h1 { font-size: 1.85rem; }
+    .intro-actions { margin-top: 14px; }
+    .band {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px 16px;
+      min-height: 0;
+      padding: 0 0 16px;
+    }
+    .band-link { grid-column: 2; align-self: start; margin-top: -6px; }
+    .band-photo { padding: 10px; }
+    .band-photo img { height: 88px; }
+    .band h2 { font-size: 1.45rem; margin-top: 14px; }
+    .shops { grid-template-columns: 1fr; gap: 0; }
+    .shop + .shop {
+      margin-top: 36px;
+      padding: 36px 0 0;
+      border-left: 0;
+      border-top: 1px solid rgba(246, 247, 241, 0.16);
+    }
+    .site-footer .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="home-header-logo">
+    <a class="brand" href="index.html">
       <img src="images/simply-fruits-logo.png" alt="Simply Fruits">
+      <span>Simply Fruits</span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="our-story.html">Our Story</a>
+    <nav class="main-nav" aria-label="Primary">
       <a href="menu.html">Menu</a>
       <a href="locations.html">Locations</a>
+      <a href="our-story.html">Our Story</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false">Menu</button>
   </div>
 </header>
 
 <main>
-  <section class="home-hero">
-    <div>
-      <img class="home-logo" src="images/simply-fruits-logo.png" alt="Simply Fruits logo">
-      <h1>SIMPLY FRUITS</h1>
-      <p>LOVE WHAT YOU EAT.</p>
+  <section class="intro">
+    <h1>Simply Fruits</h1>
+    <p class="intro-tag">Love what you eat.</p>
+    <div class="intro-actions">
+      <a class="btn-order" href="locations.html">Order</a>
+      <a class="btn-build" href="build-your-bowl.html">Build a Bowl</a>
     </div>
   </section>
 
-  <section class="home-bands" aria-label="Menu highlights">
-    <article class="home-band home-band-wide">
-      <h2>Smoothie Bowls</h2>
-      <p>Acai, pitaya, and more.</p>
-      <div class="home-product-actions">
-        <a class="home-product-learn" href="yardley.html#bowls">Learn More</a>
-        <a class="home-product-shop" href="locations.html">Shop Smoothie Bowls</a>
+  <section class="bands" aria-label="Menu">
+    <article class="band">
+      <div class="band-photo">
+        <img src="images/pitaya-bowl.png" alt="Pitaya smoothie bowl">
       </div>
-      <img class="home-band-logo" src="images/simply-fruits-logo.png" alt="">
-      <img class="home-band-photo" src="images/pitaya-bowl.png" alt="Pitaya smoothie bowl">
-    </article>
-    <article class="home-band home-band-wide">
-      <h2>Smoothies</h2>
-      <p>Blended fresh, every order.</p>
-      <div class="home-product-actions">
-        <a class="home-product-learn" href="yardley.html#smoothies">Learn More</a>
-        <a class="home-product-shop" href="locations.html">Shop Smoothies</a>
+      <div>
+        <h2>Smoothie Bowls</h2>
+        <p>Acai, Pitaya, Coconut, and more.</p>
       </div>
-      <img class="home-band-logo" src="images/simply-fruits-logo.png" alt="">
-      <img class="home-band-photo" src="images/strawberry-smoothie.png" alt="Strawberry banana smoothie">
+      <a class="band-link" href="menu.html">See the menu</a>
     </article>
-    <article class="home-band home-band-toasties">
-      <h2>Toasties</h2>
-      <img class="home-band-photo" src="images/avocado-toastie.png" alt="">
-      <div class="home-band-copy">
+    <article class="band">
+      <div class="band-photo">
+        <img src="images/strawberry-smoothie.png" alt="Strawberry banana smoothie">
+      </div>
+      <div>
+        <h2>Smoothies</h2>
+        <p>Fresh fruit, blended to order.</p>
+      </div>
+      <a class="band-link" href="menu.html">See the menu</a>
+    </article>
+    <article class="band">
+      <div class="band-photo">
+        <img src="images/avocado-toastie.png" alt="Avocado toastie">
+      </div>
+      <div>
+        <h2>Toasties</h2>
         <p>Warm toast, simple toppings.</p>
-        <div class="home-product-actions">
-          <a class="home-product-learn" href="yardley.html#toasties">Learn More</a>
-          <a class="home-product-shop" href="locations.html">Shop Toasties</a>
-        </div>
       </div>
+      <a class="band-link" href="menu.html">See the menu</a>
     </article>
   </section>
 
-  <section class="home-blanks" aria-label="More to come">
-    <div class="home-blank"></div>
-    <div class="home-blank"></div>
-    <div class="home-blank"></div>
-    <div class="home-blank"></div>
-    <div class="home-blank"></div>
-    <div class="home-blank"></div>
+  <section class="shops-section">
+    <div class="wrap">
+      <h2 class="shops-line">Locations</h2>
+      <div class="shops">
+        <article class="shop">
+          <h2>Jenkintown</h2>
+          <p class="addr">1661 The Fairway, A103<br>Jenkintown, PA 19046</p>
+          <div class="hours">
+            <div><span>Mon</span><span>8 AM – 8 PM</span></div>
+            <div><span>Tue</span><span>8 AM – 8 PM</span></div>
+            <div><span>Wed</span><span>8 AM – 8 PM</span></div>
+            <div><span>Thu</span><span>8 AM – 8 PM</span></div>
+            <div><span>Fri</span><span>8 AM – 8 PM</span></div>
+            <div><span>Sat</span><span>8 AM – 8 PM</span></div>
+            <div><span>Sun</span><span>8 AM – 8 PM</span></div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=1661+The+Fairway+A103+Jenkintown+PA+19046">Map</a>
+        </article>
+        <article class="shop">
+          <h2>Yardley</h2>
+          <p class="addr">910 Antique Aly<br>Yardley, PA 19067</p>
+          <div class="hours">
+            <div><span>Mon</span><span>9 AM – 7 PM</span></div>
+            <div><span>Tue</span><span>9 AM – 7 PM</span></div>
+            <div><span>Wed</span><span>9 AM – 7 PM</span></div>
+            <div><span>Thu</span><span>9 AM – 7 PM</span></div>
+            <div><span>Fri</span><span>9 AM – 7 PM</span></div>
+            <div><span>Sat</span><span>9 AM – 7 PM</span></div>
+            <div><span>Sun</span><span>9 AM – 6 PM</span></div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=910+Antique+Aly+Yardley+PA+19067">Map</a>
+        </article>
+      </div>
+    </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <a href="index.html" class="logo">Simply Fruits</a>
+    <a class="foot-name" href="index.html">Simply Fruits</a>
     <div class="foot-links">
-      <a href="our-story.html">Our Story</a>
       <a href="menu.html">Menu</a>
-      <a href="yardley.html">Yardley</a>
       <a href="locations.html">Locations</a>
-    </div>
-    <div class="foot-social">
-      <a href="https://www.instagram.com/simplyfruits/">Instagram</a>
+      <a href="our-story.html">Our Story</a>
     </div>
   </div>
-  <p class="foot-bottom">© 2026 Simply Fruits. Jenkintown &amp; Yardley, PA.</p>
+  <p class="foot-bottom">© 2027 Simply Fruits</p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>

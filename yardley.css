@@ -9,12 +9,6 @@ body.page-yardley {
   font-family: "Open Sans", sans-serif;
 }
 
-body.page-yardley .site-header {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: saturate(180%) blur(18px);
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
 body.page-yardley .yd-main {
   background: #fff;
 }
