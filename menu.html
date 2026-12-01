@@ -7,31 +7,33 @@
 <meta name="description" content="Choose the Jenkintown or Yardley menu at Simply Fruits.">
 <link rel="stylesheet" href="style.css">
 <style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
   .menu-choices {
+    flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    max-width: 720px;
-    margin-top: 8px;
+    width: 100%;
   }
   .menu-choices a {
     display: flex;
     align-items: center;
-    min-height: 96px;
-    padding: 22px 24px;
+    justify-content: center;
+    min-height: 420px;
+    padding: 48px 24px;
     background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 3px;
+    border-top: 1px solid var(--line);
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(1.45rem, 2.4vw, 1.8rem);
-    letter-spacing: -0.02em;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    letter-spacing: -0.03em;
     color: var(--green-950);
   }
-  .menu-choices a:hover { border-color: var(--green-900); }
-  @media (max-width: 700px) {
-    .menu-choices { grid-template-columns: 1fr; }
-  }
+  .menu-choices a + a { border-left: 1px solid var(--line); }
+  .menu-choices a:hover { background: var(--cream-dim); }
 </style>
 </head>
 <body>
@@ -50,18 +52,18 @@
   </div>
 </header>
 
-<section class="hero" style="padding-bottom: 48px;">
+<section class="hero" style="padding-bottom: 36px; border-bottom: 0;">
   <div class="wrap" style="grid-template-columns: 1fr;">
     <div>
       <span class="eyebrow">The board</span>
-      <h1>What's <em>fresh</em> today.</h1>
-      <div class="menu-choices">
-        <a href="jenkintown-menu.html">Jenkintown menu</a>
-        <a href="yardley-menu.html">Yardley menu</a>
-      </div>
+      <h1 style="margin-bottom: 0;">What's <em>fresh</em> today.</h1>
     </div>
   </div>
 </section>
+<div class="menu-choices">
+  <a href="jenkintown-menu.html">Jenkintown</a>
+  <a href="yardley-menu.html">Yardley</a>
+</div>
 
 </body>
 </html>
