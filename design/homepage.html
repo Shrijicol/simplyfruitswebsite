@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simply Fruits</title>
+<meta name="description" content="Açaí bowls, smoothies, and toasties at Simply Fruits in Jenkintown and Yardley, PA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --green-950: #0f1f17;
+    --green-900: #1f3a2e;
+    --green-700: #2f5443;
+    --cream: #f6f7f1;
+    --cream-dim: #ece9df;
+    --orange: #f2a93b;
+    --orange-dark: #d68f24;
+    --gold: #fcaf3d;
+    --pink: #c1447e;
+    --ink: #14241b;
+    --line: rgba(31, 58, 46, 0.16);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible {
+    outline: 2px solid var(--orange-dark);
+    outline-offset: 3px;
+  }
+  .wrap {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  /* Header sits on the photograph so the bowl stays full-bleed. */
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    color: var(--cream);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cream);
+  }
+  .brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+  }
+  .brand span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .main-nav a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .main-nav a:hover { border-bottom-color: var(--gold); }
+
+  /* Full-bleed bowl */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100dvh;
+    background: var(--green-950);
+    color: var(--cream);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-photo {
+    position: absolute;
+    left: -22%;
+    top: -28%;
+    width: 158%;
+    height: 168%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 54% 42%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(15, 31, 23, 0.9) 0%, rgba(15, 31, 23, 0.62) 36%, rgba(15, 31, 23, 0.12) 64%, rgba(15, 31, 23, 0.2) 100%),
+      linear-gradient(180deg, rgba(15, 31, 23, 0.7) 0%, rgba(15, 31, 23, 0) 20%);
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 120px 0 72px;
+  }
+  .hero-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-place::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    margin: 0;
+    max-width: 8ch;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(4rem, 8vw, 6.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+  .hero-tag {
+    margin: 18px 0 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246, 247, 241, 0.88);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn-order,
+  .btn-build {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-order {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-order:hover { background: var(--orange); }
+  .btn-build {
+    color: var(--cream);
+    box-shadow: inset 0 0 0 1px rgba(246, 247, 241, 0.7);
+  }
+  .btn-build:hover { background: rgba(246, 247, 241, 0.1); }
+
+  /* Three short menu bands */
+  .bands {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .band {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    min-height: 148px;
+    padding-right: 8px;
+    border-top: 1px solid var(--line);
+    background: var(--cream);
+  }
+  .band-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    padding: 12px 16px;
+  }
+  .band-photo img {
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+  }
+  .band h2 {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+    letter-spacing: -0.02em;
+    color: var(--green-950);
+  }
+  .band p {
+    margin: 0;
+    color: var(--green-700);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .band-link {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink);
+    white-space: nowrap;
+    padding-right: 4px;
+  }
+  .band-link:hover { color: var(--orange-dark); }
+
+  /* Both counters */
+  .shops-section {
+    background: var(--green-950);
+    color: var(--cream);
+    padding: 64px 0 72px;
+  }
+  .shops-kicker {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .shops-line {
+    margin: 0 0 36px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+  .shops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .shop + .shop {
+    padding-left: 48px;
+    border-left: 1px solid rgba(246, 247, 241, 0.16);
+  }
+  .shop h2 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+  }
+  .now {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0a3c8;
+    vertical-align: middle;
+  }
+  .addr {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: rgba(246, 247, 241, 0.72);
+  }
+  .hours { margin: 18px 0 22px; }
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(246, 247, 241, 0.22);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  .hours div span:first-child {
+    color: rgba(246, 247, 241, 0.55);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .map-link {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+  }
+  .map-link:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+  /* One line, not a tile */
+  .story-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 28px;
+    margin: 0 auto;
+    padding: 28px 0;
+    width: min(1080px, calc(100% - 48px));
+    color: var(--green-700);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .story-line a {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+  .story-line a:hover { color: var(--orange-dark); }
+
+  .site-footer {
+    background: var(--green-950);
+    color: rgba(246, 247, 241, 0.6);
+    padding: 28px 0 22px;
+    border-top: 1px solid rgba(246, 247, 241, 0.12);
+  }
+  .site-footer .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .foot-name {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 1.15rem;
+  }
+  .foot-links {
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .foot-links a:hover { color: var(--gold); }
+  .foot-bottom {
+    margin: 18px 0 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: rgba(246, 247, 241, 0.35);
+  }
+
+  @media (max-width: 800px) {
+    .wrap { width: min(1080px, calc(100% - 36px)); }
+    .brand span { display: none; }
+    .main-nav { gap: 1rem; }
+    .bands { width: min(1080px, calc(100% - 36px)); }
+    .hero { align-items: flex-end; min-height: 100svh; }
+    .hero-photo {
+      left: -55%;
+      top: -8%;
+      width: 210%;
+      height: 118%;
+      object-position: center 30%;
+    }
+    .hero::after {
+      background: linear-gradient(180deg, rgba(15, 31, 23, 0.78) 0%, rgba(15, 31, 23, 0.28) 16%, rgba(15, 31, 23, 0.08) 40%, rgba(15, 31, 23, 0.9) 100%);
+    }
+    .hero-copy { padding: 108px 0 36px; }
+    .hero h1 { font-size: 3.6rem; }
+    .band {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px 16px;
+      min-height: 0;
+      padding: 0 0 16px;
+    }
+    .band-link { grid-column: 2; align-self: start; margin-top: -6px; }
+    .band-photo { padding: 10px; }
+    .band-photo img { height: 88px; }
+    .band h2 { font-size: 1.45rem; margin-top: 14px; }
+    .shops { grid-template-columns: 1fr; gap: 0; }
+    .shop + .shop {
+      margin-top: 36px;
+      padding: 36px 0 0;
+      border-left: 0;
+      border-top: 1px solid rgba(246, 247, 241, 0.16);
+    }
+    .story-line {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      width: min(1080px, calc(100% - 36px));
+    }
+    .site-footer .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="homepage.html">
+      <img src="../images/simply-fruits-logo.png" alt="Simply Fruits">
+      <span>Simply Fruits</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../menu.html">Menu</a>
+      <a href="../locations.html">Locations</a>
+      <a href="../our-story.html">Our Story</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="hero-photo" src="../images/pitaya-bowl.png" alt="Pitaya smoothie bowl topped with granola, banana, berries, and a drizzle">
+    <div class="hero-copy">
+      <p class="hero-place">Jenkintown &amp; Yardley, PA</p>
+      <h1>Simply Fruits</h1>
+      <p class="hero-tag">Love what you eat.</p>
+      <div class="hero-actions">
+        <a class="btn-order" href="../locations.html">Order</a>
+        <a class="btn-build" href="../build-your-bowl.html">Build a Bowl</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bands" aria-label="Menu">
+    <article class="band">
+      <div class="band-photo">
+        <img src="../images/pitaya-bowl.png" alt="Pitaya smoothie bowl">
+      </div>
+      <div>
+        <h2>Smoothie Bowls</h2>
+        <p>Acai, pitaya, and more.</p>
+      </div>
+      <a class="band-link" href="../yardley.html#bowls">See the menu</a>
+    </article>
+    <article class="band">
+      <div class="band-photo">
+        <img src="../images/strawberry-smoothie.png" alt="Strawberry banana smoothie">
+      </div>
+      <div>
+        <h2>Smoothies</h2>
+        <p>Blended fresh, every order.</p>
+      </div>
+      <a class="band-link" href="../yardley.html#smoothies">See the menu</a>
+    </article>
+    <article class="band">
+      <div class="band-photo">
+        <img src="../images/avocado-toastie.png" alt="Avocado toastie">
+      </div>
+      <div>
+        <h2>Toasties</h2>
+        <p>Warm toast, simple toppings.</p>
+      </div>
+      <a class="band-link" href="../yardley.html#toasties">See the menu</a>
+    </article>
+  </section>
+
+  <section class="shops-section" aria-label="Locations">
+    <div class="wrap">
+      <p class="shops-kicker">Two shops</p>
+      <p class="shops-line">Same board, two counters.</p>
+      <div class="shops">
+        <article class="shop">
+          <h2>Yardley <span class="now">Now open</span></h2>
+          <p class="addr">910 Antique Aly<br>Yardley, PA 19067</p>
+          <div class="hours">
+            <div><span>Mon</span><span>9 AM – 8 PM</span></div>
+            <div><span>Tue</span><span>9 AM – 8 PM</span></div>
+            <div><span>Wed</span><span>9 AM – 8 PM</span></div>
+            <div><span>Thu</span><span>9 AM – 8 PM</span></div>
+            <div><span>Fri</span><span>9 AM – 8 PM</span></div>
+            <div><span>Sat</span><span>9 AM – 9 PM</span></div>
+            <div><span>Sun</span><span>9 AM – 9 PM</span></div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=910+Antique+Aly+Yardley+PA+19067">Map</a>
+        </article>
+        <article class="shop">
+          <h2>Jenkintown</h2>
+          <p class="addr">1661 The Fairway, A103<br>Jenkintown, PA 19046</p>
+          <div class="hours">
+            <div><span>Mon</span><span>8 AM – 8 PM</span></div>
+            <div><span>Tue</span><span>8 AM – 8 PM</span></div>
+            <div><span>Wed</span><span>8 AM – 8 PM</span></div>
+            <div><span>Thu</span><span>8 AM – 8 PM</span></div>
+            <div><span>Fri</span><span>8 AM – 8 PM</span></div>
+            <div><span>Sat</span><span>8 AM – 8 PM</span></div>
+            <div><span>Sun</span><span>8 AM – 8 PM</span></div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=1661+The+Fairway+A103+Jenkintown+PA+19046">Map</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <p class="story-line">
+    <span>Every bowl and juice is built when you order it — nothing pre-made, nothing sitting.</span>
+    <a href="../our-story.html">Our Story</a>
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-name" href="homepage.html">Simply Fruits</a>
+    <div class="foot-links">
+      <a href="../our-story.html">Our Story</a>
+      <a href="../menu.html">Menu</a>
+      <a href="../yardley.html">Yardley</a>
+      <a href="../locations.html">Locations</a>
+      <a href="https://www.instagram.com/simplyfruits/">Instagram</a>
+    </div>
+  </div>
+  <p class="foot-bottom">© 2026 Simply Fruits. Jenkintown &amp; Yardley, PA.</p>
+</footer>
+
+</body>
+</html>
