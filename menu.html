@@ -24,16 +24,29 @@
     justify-content: center;
     min-height: 420px;
     padding: 48px 24px;
-    background: #fff;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(15, 31, 23, 0.08);
     font-family: var(--display);
     font-weight: 600;
     font-size: clamp(2.4rem, 5vw, 4.2rem);
     letter-spacing: -0.03em;
     color: var(--green-950);
   }
-  .menu-choices a + a { border-left: 1px solid var(--line); }
-  .menu-choices a:hover { background: var(--cream-dim); }
+  .menu-choices a.choice-jenkintown {
+    background:
+      radial-gradient(circle at 14% 86%, rgba(193, 68, 126, 0.48) 0%, transparent 46%),
+      radial-gradient(circle at 84% 16%, rgba(252, 175, 61, 0.42) 0%, transparent 34%),
+      radial-gradient(circle at 68% 74%, rgba(120, 36, 72, 0.16) 0%, transparent 26%),
+      linear-gradient(155deg, #f6c9db 0%, #fbf4ec 48%, #f0c4a8 100%);
+  }
+  .menu-choices a.choice-yardley {
+    background:
+      radial-gradient(circle at 84% 80%, rgba(242, 169, 59, 0.62) 0%, transparent 46%),
+      radial-gradient(circle at 16% 20%, rgba(47, 84, 67, 0.22) 0%, transparent 38%),
+      radial-gradient(circle at 46% 66%, rgba(255, 214, 120, 0.75) 0%, transparent 32%),
+      linear-gradient(155deg, #ffe39a 0%, #fff6e4 50%, #f4c98f 100%);
+  }
+  .menu-choices a + a { border-left: 1px solid rgba(15, 31, 23, 0.08); }
+  .menu-choices a:hover { filter: saturate(1.12) brightness(0.98); }
   @media (max-width: 700px) {
     .menu-choices { grid-template-columns: 1fr; }
     .menu-choices a {
@@ -42,7 +55,7 @@
     }
     .menu-choices a + a {
       border-left: 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(15, 31, 23, 0.08);
     }
   }
 </style>
@@ -72,8 +85,8 @@
   </div>
 </section>
 <div class="menu-choices">
-  <a href="jenkintown-menu.html">Jenkintown</a>
-  <a href="yardley-menu.html">Yardley</a>
+  <a class="choice-jenkintown" href="jenkintown-menu.html">Jenkintown</a>
+  <a class="choice-yardley" href="yardley-menu.html">Yardley</a>
 </div>
 
 </body>
