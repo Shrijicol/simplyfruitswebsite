@@ -34,6 +34,17 @@
   }
   .menu-choices a + a { border-left: 1px solid var(--line); }
   .menu-choices a:hover { background: var(--cream-dim); }
+  @media (max-width: 700px) {
+    .menu-choices { grid-template-columns: 1fr; }
+    .menu-choices a {
+      min-height: 280px;
+      padding: 40px 24px;
+    }
+    .menu-choices a + a {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
 </style>
 </head>
 <body>
